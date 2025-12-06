@@ -27,7 +27,7 @@ public interface FentKnightsConfig extends Config
     )
     default String apiUrl()
     {
-        return "http://localhost:3001";
+        return "http://fentknights.ddns.net:3001";
     }
 
     @ConfigItem(
