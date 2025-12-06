@@ -1,0 +1,48 @@
+plugins {
+    id 'java'
+}
+
+repositories {
+    mavenLocal()
+    maven {
+        url = 'https://repo.runelite.net'
+    }
+    mavenCentral()
+}
+
+def runeLiteVersion = '1.10.44'
+
+dependencies {
+    compileOnly group: 'net.runelite', name: 'client', version: runeLiteVersion
+
+    compileOnly 'org.projectlombok:lombok:1.18.30'
+    annotationProcessor 'org.projectlombok:lombok:1.18.30'
+    
+    // HTTP client for API calls (already bundled with RuneLite)
+    compileOnly 'com.squareup.okhttp3:okhttp:4.9.3'
+    compileOnly 'com.google.code.gson:gson:2.10.1'
+
+    testImplementation 'junit:junit:4.12'
+    testImplementation group: 'net.runelite', name: 'client', version: runeLiteVersion
+    testImplementation group: 'net.runelite', name: 'jshell', version: runeLiteVersion
+}
+
+group = 'com.fentknights'
+version = '1.0.0'
+sourceCompatibility = '11'
+targetCompatibility = '11'
+
+tasks.withType(JavaCompile) {
+    options.encoding = 'UTF-8'
+}
+
+jar {
+    manifest {
+        attributes(
+            'Plugin-Description': 'Fent Knights Companion - Connect with your clan!',
+            'Plugin-License': 'BSD 2-Clause License',
+            'Plugin-Provider': 'Fent Knights',
+            'Plugin-Version': project.version
+        )
+    }
+}
